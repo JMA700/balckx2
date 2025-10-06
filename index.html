@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بلاك ستور - Black Store | أفضل متجر روبلوكس في السعودية</title>
+    <meta name="description" content="متجر روبلوكس الأول في السعودية - منتجات حصرية، أسعار منافسة، خدمة عملاء ممتازة">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- شاشة التحميل -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header id="header">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <span>بلاك ستور</span>
+                </div>
+                <div class="header-actions">
+                    <div class="search-container">
+                        <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن منتج...">
+                        <i class="fas fa-search search-icon"></i>
+                    </div>
+                    <button class="icon-btn favorites-btn" onclick="openFavorites()" title="المفضلة">
+                        <i class="fas fa-heart"></i>
+                        <span class="favorites-count" id="favoritesCount">0</span>
+                    </button>
+                    <button class="support-btn" onclick="showSupport()">
+                        <i class="fas fa-headset"></i>
+                        <span>الدعم الفني</span>
+                    </button>
+                    <button class="icon-btn cart-btn" onclick="openCart()" title="سلة المشتريات">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Banner -->
+<section class="banner-section">
+    <div class="banner-container">
+        <div class="main-banner" id="mainBanner">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+                <h1 class="banner-title">حياك الله في موقع بلاك ستور🔥</h1>
+                <p class="banner-subtitle">شو اكتب</p>
+
+                <!-- Discord Button -->
+                <button class="discord-btn" onclick="window.open('https://discord.gg/REzgNVaK', '_blank')">
+                    <i class="fab fa-discord"></i>
+                    انضم إلى سيرفر ديسكورد
+                </button>
+            </div>
+        </div>
+
+        <button class="banner-nav banner-nav-prev" onclick="changeBanner(-1)">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="banner-nav banner-nav-next" onclick="changeBanner(1)">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="banner-dots" id="bannerDots"></div>
+    </div>
+</section>
+
+        <!-- Categories Filter -->
+        <section class="filter-section">
+            <div class="filter-container">
+                <h3 class="filter-title">
+                    <i class="fas fa-filter"></i>
+                    اختار الماب الي يعجبك:
+                </h3>
+                <p class="filter-note">
+                    <i class="fas fa-info-circle"></i>
+                    اختر القسم المناسب للعبة التي تريدها لتحصل على منتجك بسهولة وسرعة!
+                </p>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterProducts('all')">
+                        <i class="fas fa-th"></i> الكل
+                    </button>
+                    <button class="filter-btn" onclick="filterProducts('farm')">
+                        <i class="fas fa-tractor"></i> ماب مزرعة
+                    </button>
+                    <button class="filter-btn" onclick="filterProducts('theft')">
+                        <i class="fas fa-car"></i> ماب سرقة
+                    </button>
+                    <button class="filter-btn" onclick="filterProducts('bloxfruits')">
+                        <i class="fas fa-apple-alt"></i> بلوكس فروت
+                    </button>
+                    <button class="filter-btn" onclick="filterProducts('bass')">
+                        <i class="fas fa-music"></i> بيس
+                    </button>
+                    <button class="filter-btn" onclick="filterProducts('bounty')">
+                        <i class="fas fa-skull-crossbones"></i> باونتي راش
+                    </button>
+                    <button class="filter-btn" onclick="filterProducts('pubg')">
+                        <i class="fas fa-crosshairs"></i> ببجي
+                    </button>
+                </div>
+                
+                <!-- Subcategory Filter -->
+                <div class="subcategory-section" id="subcategorySection" style="display: none;">
+                    <label for="subcategorySelect">
+                        <i class="fas fa-layer-group"></i>
+                        اختر نوع الشي الي تريده داخل الماب:
+                    </label>
+                    <select id="subcategorySelect" onchange="filterSubcategory(this.value)">
+                        <option value="all">الكل</option>
+                    </select>
+                </div>
+
+                <div class="sort-container">
+                    
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products-section" id="productsSection">
+            <div class="section-header">
+                <h2 class="section-title">المنتجات</h2>
+                <p class="section-subtitle">كل شي موجود</p>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>شو اكتب</h3>
+                    <p>شو اكتب</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>شو اكتب</h3>
+                    <p>شو اكتب</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>دعم 24/7</h3>
+                    <p>فريقنا جاهز لمساعدتك في أي وقت</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>جودة مضمونة</h3>
+                    <p>شو اكتب</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Management Banner -->
+        <section class="management-section">
+            <div class="management-banner">
+                <div class="management-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <h2>إدارة المتجر</h2>
+                <p>فريق محترف من الأدمنز والمشرفين يعمل على مدار الساعة لضمان أفضل خدمة لعملائنا الكرام</p>
+                <div class="team-grid">
+                    <div class="team-member admin">
+                        <i class="fas fa-user-shield"></i>
+                        <span>الأدمن: عبد الله</span>
+                    </div>
+                    <div class="team-member admin">
+                        <i class="fas fa-user-shield"></i>
+                        <span>الأدمن: أبو يزن</span>
+                    </div>
+                    <div class="team-member admin">
+                        <i class="fas fa-user-shield"></i>
+                        <span>الأدمن: أحمد</span>
+                    </div>
+                    <div class="team-member mod">
+                        <i class="fas fa-user-tie"></i>
+                        <span>صانع الموقع المشرف: جهاد</span>
+                    </div>
+                    <div class="team-member mod">
+                        <i class="fas fa-user-tie"></i>
+                        <span>المشرف: بحي</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Section -->
+        <section class="reviews-section">
+    <div class="section-header">
+        <h2 class="section-title">آراء عملائنا</h2>
+        <p class="section-subtitle">ماذا يقول عملاؤنا عن خدماتنا</p>
+    </div>
+    
+    <div class="reviews-wrapper">
+        <div class="reviews-container">
+            <div class="reviews-counter" id="reviewsCounter">1 / 6</div>
+            <div class="reviews-grid" id="reviewsGrid"></div>
+        </div>
+        
+        <button class="reviews-nav prev" onclick="navigateReviews(-1)" aria-label="السابق">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <button class="reviews-nav next" onclick="navigateReviews(1)" aria-label="التالي">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+    </div>
+</section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن المتجر</h3>
+                    <p>شو اكتب</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#productsSection">المنتجات</a></li>
+                        <li><a href="#" onclick="showSupport()">الدعم الفني</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>تواصل معنا</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-tiktok"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 بلاك ستور - جميع الحقوق <span style="cursor: pointer; color: var(--primary);" onclick="checkAdminAccess()">محفوظة</span></p>
+                <div class="security-badges">
+                    <span class="badge"><i class="fas fa-lock"></i> SSL Secure</span>
+                    <span class="badge"><i class="fas fa-shield-alt"></i> Verified</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modal: Cart -->
+    <div class="modal" id="cartModal">
+        <div class="modal-overlay" onclick="closeCart()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCart()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-shopping-cart"></i>
+                سلة المشتريات
+            </h2>
+            <div id="cartItems" class="cart-items"></div>
+            <div class="cart-total">
+                <div class="total-row">
+                    <span>شو اكتب:</span>
+                    <span class="total-price" id="totalPrice">0 د.ع/ر.س</span>
+                </div>
+                <button class="submit-btn" onclick="proceedToCheckout()">
+                    <i class="fas fa-credit-card"></i>
+                    إتمام الطلب
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Favorites -->
+    <div class="modal" id="favoritesModal">
+        <div class="modal-overlay" onclick="closeFavorites()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeFavorites()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-heart"></i>
+                المفضلة
+            </h2>
+            <div id="favoritesItems"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Product Details -->
+    <div class="modal" id="productModal">
+        <div class="modal-overlay" onclick="closeProductModal()"></div>
+        <div class="modal-content product-modal-content">
+            <button class="modal-close" onclick="closeProductModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="productDetails"></div>
+        </div>
+    </div>
+
+    <!-- Modal: Product Rating (NEW) -->
+    <div class="modal" id="productRatingModal">
+        <div class="modal-overlay" onclick="closeProductRating()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeProductRating()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-star"></i>
+                تقييم المنتج
+            </h2>
+            <form id="productRatingForm" onsubmit="submitProductRating(event)">
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-user"></i>
+                        الاسم
+                    </label>
+                    <input type="text" id="productRatingName" required placeholder="اسمك">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-star"></i>
+                        التقييم
+                    </label>
+                    <select id="productRatingStars" required>
+                        <option value="5">⭐⭐⭐⭐⭐ ممتاز</option>
+                        <option value="4">⭐⭐⭐⭐ جيد جداً</option>
+                        <option value="3">⭐⭐⭐ جيد</option>
+                        <option value="2">⭐⭐ مقبول</option>
+                        <option value="1">⭐ ضعيف</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-comment-dots"></i>
+                        تعليقك
+                    </label>
+                    <textarea id="productRatingComment" rows="4" required placeholder="شاركنا رأيك في المنتج..."></textarea>
+                </div>
+                <input type="hidden" id="productRatingId">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال التقييم
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Support (NEW) -->
+    <div class="modal" id="supportModal">
+        <div class="modal-overlay" onclick="closeSupport()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeSupport()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-headset"></i>
+                الدعم الفني
+            </h2>
+            <div class="support-content">
+                <p>نحن هنا لمساعدتك! يمكنك التواصل معنا عبر:</p>
+                <div class="support-options">
+                    <a href="https://discord.gg/yourserver" target="_blank" class="support-option">
+                        <i class="fab fa-discord"></i>
+                        <span>Discord Server</span>
+                    </a>
+                    <a href="https://wa.me/966XXXXXXXXX" target="_blank" class="support-option">
+                        <i class="fab fa-whatsapp"></i>
+                        <span>WhatsApp</span>
+                    </a>
+                    <a href="https://t.me/yourusername" target="_blank" class="support-option">
+                        <i class="fab fa-telegram"></i>
+                        <span>Telegram</span>
+                    </a>
+                </div>
+                <form id="supportForm" onsubmit="submitSupportTicket(event)">
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-user"></i>
+                            الاسم
+                        </label>
+                        <input type="text" id="supportName" required placeholder="اسمك">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-envelope"></i>
+                            البريد الإلكتروني أو اليوزر
+                        </label>
+                        <input type="text" id="supportContact" required placeholder="للتواصل معك">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-comment-dots"></i>
+                            الرسالة
+                        </label>
+                        <textarea id="supportMessage" rows="4" required placeholder="كيف يمكننا مساعدتك؟"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i>
+                        إرسال الرسالة
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Checkout -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-overlay" onclick="closeCheckout()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeCheckout()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-credit-card"></i>
+                إتمام الطلب
+            </h2>
+            <div class="payment-methods">
+                <button class="payment-method" onclick="selectPaymentMethod('تبديل الدفع')">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>تبديل الدفع</span>
+                </button>
+                <button class="payment-method" onclick="selectPaymentMethod('تقديم عرض خاص')">
+                    <i class="fas fa-hand-holding-usd"></i>
+                    <span>تقديم عرض خاص</span>
+                </button>
+                <button class="payment-method" onclick="showBalanceOptions()">
+                    <i class="fas fa-wallet"></i>
+                    <span>رصيد اللعبة</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Balance Options -->
+    <div class="modal" id="balanceModal">
+        <div class="modal-overlay" onclick="closeBalance()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeBalance()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-wallet"></i>
+                اختر نوع الرصيد
+            </h2>
+            <div class="payment-methods">
+                <button class="payment-method" onclick="selectPaymentMethod('رصيد آسيا')">
+                    <i class="fas fa-coins"></i>
+                    <span>رصيد آسيا</span>
+                </button>
+                <button class="payment-method" onclick="selectPaymentMethod('رصيد إثير')">
+                    <i class="fas fa-gem"></i>
+                    <span>رصيد إثير</span>
+                </button>
+                <button class="payment-method" onclick="selectPaymentMethod('رصيد روبوكس')">
+                    <i class="fas fa-gamepad"></i>
+                    <span>رصيد روبوكس</span>
+                </button>
+                <button class="payment-method" onclick="selectPaymentMethod('بيرمات بلوكس فروت')">
+                    <i class="fas fa-apple-alt"></i>
+                    <span>بيرمات Blox Fruits</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Order Form -->
+    <div class="modal" id="orderFormModal">
+        <div class="modal-overlay" onclick="closeOrderForm()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeOrderForm()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-clipboard-list"></i>
+                بيانات الطلب
+            </h2>
+            <form id="orderForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-user"></i>
+                        الاسم الكامل
+                    </label>
+                    <input type="text" id="customerName" required placeholder="أدخل اسمك الكامل">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <i class="fab fa-tiktok"></i>
+                        يوزر TikTok
+                    </label>
+                    <input type="text" id="tiktokUser" required placeholder="@username">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-gamepad"></i>
+                        يوزر Roblox
+                    </label>
+                    <input type="text" id="robloxUser" required placeholder="اسم المستخدم في روبلوكس">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-phone"></i>
+                        رقم الهاتف (اختياري)
+                    </label>
+                    <input type="tel" id="phone" placeholder="+966XXXXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-comment"></i>
+                        ملاحظات إضافية
+                    </label>
+                    <textarea id="notes" rows="3" placeholder="أي ملاحظات خاصة بالطلب..."></textarea>
+                </div>
+                <input type="hidden" id="selectedPaymentMethod">
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال الطلب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Success -->
+    <div class="modal" id="successModal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>تم إرسال طلبك بنجاح!</h2>
+            <p>شكراً لك! سيتم التواصل معك في أقرب وقت ممكن</p>
+            <div class="success-actions">
+                <button class="submit-btn" onclick="showReviewModal()">
+                    <i class="fas fa-star"></i>
+                    إضافة تقييم
+                </button>
+                <button class="submit-btn secondary" onclick="closeSuccess()">
+                    <i class="fas fa-home"></i>
+                    إلغاء
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Store Review -->
+    <div class="modal" id="reviewModal">
+        <div class="modal-overlay" onclick="closeReviewModal()"></div>
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeReviewModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">
+                <i class="fas fa-star"></i>
+                شاركنا تجربتك
+            </h2>
+            <form id="reviewForm" onsubmit="submitReview(event)">
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-user"></i>
+                        الاسم
+                    </label>
+                    <input type="text" id="reviewName" required placeholder="اسمك">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-star"></i>
+                        التقييم
+                    </label>
+                    <select id="reviewRating" required>
+                        <option value="5">⭐⭐⭐⭐⭐ ممتاز</option>
+                        <option value="4">⭐⭐⭐⭐ جيد جداً</option>
+                        <option value="3">⭐⭐⭐ جيد</option>
+                        <option value="2">⭐⭐ مقبول</option>
+                        <option value="1">⭐ ضعيف</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <i class="fas fa-comment-dots"></i>
+                        تعليقك
+                    </label>
+                    <textarea id="reviewMessage" rows="4" required placeholder="شاركنا رأيك..."></textarea>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i>
+                    إرسال التقييم
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i>
+        <span id="notificationText"></span>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
